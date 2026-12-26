@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Nginx web lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8f6;color:#122e33;font:16px/1.55 Arial,sans-serif}
+header,main,footer{width:min(1120px,91%);margin:auto}
+header,nav,.brand,footer,.button{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:88px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #e08b26;outline-offset:4px}
+.brand{font-size:26px;font-weight:800;letter-spacing:-1px;gap:10px}
+nav{gap:26px;font-size:15px;font-weight:bold}
+nav a:hover,nav [aria-current]{color:#00765c;text-decoration:underline;text-underline-offset:7px}
+.hero{background:#092f36;color:white;border-radius:26px;display:grid;grid-template-columns:52% 48%;align-items:center;overflow:hidden}
+.copy{padding:60px 0 60px clamp(28px,5vw,68px)}
+.tag,footer,code{font:14px/1.5 'Courier New',monospace}
+.tag{color:#8bf3cc;letter-spacing:1.6px;font-weight:bold;font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(44px,5.6vw,78px);letter-spacing:-.055em;line-height:1.02;margin:24px 0 20px}
+h1 span{color:#89f1c7}
+.copy p{color:#d1e5e5;font-size:18px;max-width:415px}
+.button{background:#89f1c7;color:#092f36;border-radius:10px;width:fit-content;padding:14px 21px;gap:26px;font-weight:bold;margin-top:30px}
+.button:hover{background:#b4ffdf}
+.art{width:100%;display:block}
+h2{font-size:30px;letter-spacing:-1px;margin:42px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+article{background:white;border:1px solid #dce5e2;border-radius:18px;padding:24px}
+h3{font-size:19px;display:flex;gap:12px;align-items:center;letter-spacing:-.4px}
+b{display:grid;place-items:center;background:#d2f7e8;border-radius:10px;font:700 15px monospace;width:38px;height:38px}
+article:nth-child(2) b{background:#dcecff}
+article:last-child b{background:#ffedc7}
+article p{margin-top:14px;color:#425d60}
+code{color:#006950;overflow-wrap:anywhere}
+footer{border-top:1px solid #d9e3df;color:#466368;margin-top:38px;padding:22px 0;flex-wrap:wrap;gap:8px}
+@media(max-width:800px){.hero,.steps{grid-template-columns:1fr}.copy{padding:34px 26px 0}.art{max-width:435px;margin:auto}.copy p{font-size:16px}nav{gap:15px;font-size:14px}header{height:72px}h2{margin-top:28px;font-size:25px}h1{font-size:clamp(35px,8.4vw,60px)}.tag{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#09383b"/><path d="M7 12l9-5 9 5-9 5zM7 19l9 5 9-5" fill="none" stroke="#89f1c7" stroke-width="2.6" stroke-linejoin="round"/></svg>Relay</a>
+  <nav aria-label="Main"><a aria-current="page" href="./">Web lab</a><a href="http://dl.example.local/">Downloads ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="copy">
+    <div class="tag">NGINX / VIRTUAL HOSTS</div>
+    <h1>One IP address.<br><span>Two websites.</span></h1>
+    <p>You're on the www site. Open the download site to see how Nginx serves different files from the same server.</p>
+    <a class="button" href="http://dl.example.local/">Open downloads <span aria-hidden="true">↗</span></a>
+  </div>
+  <svg class="art" viewBox="0 0 510 450" role="img" aria-label="The www and dl hostnames share one Nginx server at 192.168.56.200 on port 80.">
+    <defs>
+      <radialGradient id="glow"><stop stop-color="#237373"/><stop offset="1" stop-color="#092f36"/></radialGradient>
+      <pattern id="grid" width="32" height="18" patternUnits="userSpaceOnUse"><path d="M0 0L32 18M0 18L32 0" stroke="#8ce7df" opacity=".14" fill="none"/></pattern>
+      <linearGradient id="lid" x2="1" y2="1"><stop stop-color="#8ff5d4"/><stop offset="1" stop-color="#259c9c"/></linearGradient>
+      <g id="unit" stroke-linejoin="round">
+        <path d="M112 188L246 119 380 188 246 257Z" fill="url(#lid)" stroke="#bafce6" stroke-width="2"/>
+        <path d="M112 188L246 257V297L112 228Z" fill="#10545e" stroke="#72e9ce" stroke-width="2"/>
+        <path d="M246 257L380 188V228L246 297Z" fill="#0b394a" stroke="#72e9ce" stroke-width="2"/>
+        <path d="M130 218l47 24m-47-17 47 24" stroke="#82f5ca" stroke-width="3" stroke-linecap="round"/>
+        <path d="M269 258v15m8-19v15m8-19v15m8-19v15m8-19v15m8-19v15m8-19v15m8-19v15" stroke="#3b818a" stroke-width="4"/>
+        <circle cx="211" cy="260" r="4" fill="#ffce78"/><circle cx="226" cy="268" r="4" fill="#89f1c7"/>
+      </g>
+    </defs>
+    <ellipse cx="245" cy="228" rx="254" ry="210" fill="url(#glow)"/>
+    <path d="M10 230L246 95 490 230 246 372Z" fill="url(#grid)"/>
+    <g fill="none" stroke-width="2.5" stroke-dasharray="6 5">
+      <path d="M130 87v32l77 43" stroke="#90ffda"/>
+      <path d="M362 87v32l-77 43" stroke="#ffcf82"/>
+    </g>
+    <use href="#unit" y="82"/><use href="#unit" y="30"/><use href="#unit" y="-22"/>
+    <path d="M203 166l43-22 43 22-43 22zM203 181l43 22 43-22" fill="none" stroke="#0a5359" stroke-width="6" stroke-linejoin="round"/>
+    <g font-family="monospace" font-size="17" text-anchor="middle">
+      <rect x="28" y="45" width="204" height="43" rx="10" stroke="#89f1c7" fill="#11474b"/>
+      <text x="130" y="72" fill="#a5ffdf">www.example.local</text>
+      <rect x="260" y="45" width="204" height="43" rx="10" stroke="#ffcf82" fill="#163a3e"/>
+      <text x="362" y="72" fill="#ffdc9d">dl.example.local</text>
+      <text x="246" y="417" fill="#cae9e9" letter-spacing="1">192.168.56.200:80</text>
+    </g>
+  </svg>
+</section>
+<h2>How your request gets here</h2>
+<div class="steps">
+  <article><h3><b>01</b> DNS finds the IP</h3><p>Both names have an A record pointing to <code>192.168.56.200</code>. Your browser connects to port 80 for HTTP.</p></article>
+  <article><h3><b>02</b> Nginx picks a site</h3><p>The browser sends <code>Host: www.example.local</code>. Nginx matches it against the configured <code>server_name</code>.</p></article>
+  <article><h3><b>03</b> The page loads</h3><p>For a request to <code>/</code>, Nginx reads <code>www-example/index.html</code> and returns the page you're viewing.</p></article>
+</div>
+</main>
+<footer><span>www.example.local</span><span>Document root · www-example/</span></footer>
+</body>
+</html>

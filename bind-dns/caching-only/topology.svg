@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="474" viewBox="0 0 1000 474" role="img" aria-labelledby="title desc">
+  <title id="title">How BIND resolves example.org and caches its address</title>
+  <desc id="desc">A LAN client queries 192.168.56.50. A cache hit returns immediately. With an empty cache the resolver asks a root server, a .org server and an authoritative server for example.org, then stores the answer and returns it to the client.</desc>
+  <defs>
+    <marker id="query" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path fill="#1962b4" d="M0 0L7 3.5 0 7Z"/></marker>
+    <marker id="reply" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#107363" d="M0 0L7 3.5 0 7Z"/></marker>
+    <marker id="back" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto"><path fill="#7442a6" d="M7 0L0 3.5 7 7Z"/></marker>
+    <marker id="out" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#7442a6" d="M0 0L7 3.5 0 7Z"/></marker>
+  </defs>
+  <rect width="1000" height="474" rx="20" fill="#f3f7fc"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#172f4e" font-size="18">
+    <text x="309" y="46" font-size="23" font-weight="bold">Lookup for example.org</text>
+    <text x="848" y="46" font-size="21" font-weight="bold" fill="#653493">Public DNS</text>
+    <!-- Client request and reply -->
+    <rect x="22" y="123" width="178" height="160" rx="14" fill="white" stroke="#bccde2" stroke-width="2"/>
+    <g fill="none" stroke="#1962b4" stroke-width="3">
+      <rect x="83" y="148" width="56" height="37" rx="5"/><path d="M111 185v10m-18 0h36"/>
+    </g>
+    <text x="111" y="229" font-size="22" font-weight="bold">LAN client</text>
+    <text x="111" y="260" font-size="16">UDP / TCP 53</text>
+    <path d="M201 172H348" fill="none" stroke="#1962b4" stroke-width="3" marker-end="url(#query)"/>
+    <text x="277" y="155" font-weight="bold" fill="#185ca4">A query</text>
+    <path d="M353 234H207" fill="none" stroke="#107363" stroke-width="3" marker-end="url(#reply)"/>
+    <text x="277" y="263" font-weight="bold" fill="#105e53">IP + TTL</text>
+    <!-- Resolver -->
+    <rect x="354" y="80" width="248" height="246" rx="16" fill="#143a66"/>
+    <text x="478" y="122" fill="white" font-size="24" font-weight="bold">BIND resolver</text>
+    <text x="478" y="155" font-family="DejaVu Sans Mono, monospace" fill="#c6ecff" font-size="21">192.168.56.50</text>
+    <path d="M377 178H579" stroke="#55789e"/>
+    <g fill="#20537c" stroke="#a9e5e1" stroke-width="2.5">
+      <path d="M450 208v39a28 8 0 0 0 56 0v-39"/>
+      <ellipse cx="478" cy="208" rx="28" ry="8"/>
+      <path d="M450 221a28 8 0 0 0 56 0M450 234a28 8 0 0 0 56 0" fill="none"/>
+    </g>
+    <text x="478" y="295" fill="white" font-size="20">Shared cache</text>
+    <!-- Each exchange is between the resolver and one DNS server. -->
+    <g fill="none" stroke="#7442a6" stroke-width="2.6" marker-start="url(#back)" marker-end="url(#out)">
+      <path d="M609 139C652 139 657 105 711 105"/>
+      <path d="M609 203H711"/>
+      <path d="M609 267C652 267 657 301 711 301"/>
+    </g>
+    <g fill="white" stroke="#c6b3db" stroke-width="2">
+      <rect x="718" y="65" width="260" height="80" rx="13"/>
+      <rect x="718" y="163" width="260" height="80" rx="13"/>
+      <rect x="718" y="261" width="260" height="80" rx="13"/>
+    </g>
+    <g font-weight="bold" font-size="19" fill="#653493">
+      <text x="848" y="97">1 · Root server</text>
+      <text x="848" y="195">2 · .org server</text>
+      <text x="848" y="293">3 · example.org</text>
+    </g>
+    <g font-size="16">
+      <text x="848" y="125">Refers BIND to .org</text>
+      <text x="848" y="223">Lists example.org servers</text>
+      <text x="848" y="321">Returns the A record</text>
+    </g>
+    <rect x="22" y="366" width="448" height="88" rx="13" fill="#def3ef"/>
+    <rect x="484" y="366" width="494" height="88" rx="13" fill="#eee7f6"/>
+    <g fill="#105e53">
+      <text x="246" y="398" font-size="20" font-weight="bold">Cache hit</text>
+      <text x="246" y="430">Reply locally with the remaining TTL.</text>
+    </g>
+    <g fill="#653493">
+      <text x="731" y="398" font-size="20" font-weight="bold">Cache miss</text>
+      <text x="731" y="430">Query DNS as needed, save the result and reply.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title description">
+  <title id="title">How Apache selects a virtual host</title>
+  <desc id="description">DNS resolves both hostnames to 192.168.56.201. The browser requests port 80. Apache matches the HTTP Host header and serves index.html from the matching root.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5 0 7Z" fill="#864935"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="460" rx="22" fill="#f9f4ed"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#281e2d">
+    <g fill="#fffaf5" stroke="#dac5b6" stroke-width="2">
+      <rect x="34" y="33" width="298" height="100" rx="15"/>
+      <rect x="668" y="33" width="298" height="100" rx="15"/>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text x="183" y="76">Browser</text>
+      <text x="817" y="76">DNS resolver</text>
+    </g>
+    <g font-size="18">
+      <text x="183" y="106">Open either hostname</text>
+      <text x="817" y="106">Both names share an IP</text>
+      <text x="500" y="55">A record lookup</text>
+      <text x="500" y="119" font-family="monospace">192.168.56.201</text>
+    </g>
+    <g fill="none" stroke="#864935" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M332 67H660"/>
+      <path d="M667 95H340"/>
+      <path d="M183 134V224"/>
+      <path d="M332 328H434V263H510"/>
+      <path d="M434 328V383H510"/>
+    </g>
+    <text x="275" y="180" font-size="18" font-weight="700" fill="#864935">GET / · TCP 80</text>
+    <rect x="34" y="232" width="298" height="194" rx="16" fill="#291d2e"/>
+    <text x="183" y="284" font-size="30" font-weight="700" fill="#fff3e8">Apache httpd</text>
+    <text x="183" y="320" font-size="21" font-family="monospace" fill="#ffbf9b">192.168.56.201:80</text>
+    <path d="M57 340H309" stroke="#967788"/>
+    <text x="183" y="382" font-size="20" fill="#fff3e8">Match Host to ServerName</text>
+    <text x="741" y="187" font-size="21" font-weight="700">Select the document root</text>
+    <rect x="518" y="210" width="448" height="104" rx="14" fill="#fae1cf" stroke="#d7a58d"/>
+    <rect x="518" y="330" width="448" height="104" rx="14" fill="#eee2ef" stroke="#c6a9c5"/>
+    <g font-family="monospace" font-size="18">
+      <text x="742" y="250" font-weight="700">Host: www.example.local</text>
+      <text x="742" y="284">/var/www/html/www-example/index.html</text>
+      <text x="742" y="370" font-weight="700">Host: dl.example.local</text>
+      <text x="742" y="404">/var/www/html/dl-example/index.html</text>
+    </g>
+  </g>
+</svg>

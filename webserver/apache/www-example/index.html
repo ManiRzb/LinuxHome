@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache HTTP Server · Web lab</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f9f4ed; color: #281e2d; font: 1rem/1.6 "Source Sans 3", system-ui, sans-serif; }
+    header, main { width: min(91%, 66rem); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; }
+    header a { color: #793b28; font-weight: 700; }
+    .hero { border-radius: 1.25rem; padding: clamp(1.7rem, 6vw, 4.5rem); background: #291d2e; color: #fff3e8; }
+    .hostname { color: #ffbf9b; font-family: "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+    h1 { font: 600 clamp(2.5rem, 7vw, 5rem)/1.04 "Instrument Serif", Georgia, serif; margin: .45em 0; }
+    p { max-width: 48ch; }
+    .button { display: inline-block; margin-top: .75rem; background: #fbc1a1; color: #291d2e; padding: .65rem 1rem; border-radius: .5rem; font-weight: 700; }
+    a:focus-visible { outline: 3px solid #bc643c; outline-offset: 4px; }
+    .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; padding: 1.5rem 0 2rem; }
+    article { border: 1px solid #e6d9cd; border-radius: .8rem; background: #fffaf5; padding: 1.2rem; }
+    h2 { font-size: 1.15rem; margin: 0; }
+    article p { margin: .5em 0 0; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Apache HTTP Server</strong>
+    <a href="http://dl.example.local/">Downloads</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hostname">www.example.local</div>
+      <h1>Two websites.<br>One HTTP server.</h1>
+      <p>Apache served this page from the main site's document root. Open the download site to see the same server respond to a different hostname.</p>
+      <a class="button" href="http://dl.example.local/">Open the download site</a>
+    </section>
+    <div class="details">
+      <article><h2>Resolve the name</h2><p>Both names point to <code>192.168.56.201</code>.</p></article>
+      <article><h2>Choose the virtual host</h2><p>Apache matches the request's <code>Host</code> header to <code>ServerName</code>.</p></article>
+      <article><h2>Return the page</h2><p>A request for <code>/</code> loads <code>index.html</code> from the selected <code>DocumentRoot</code>.</p></article>
+    </div>
+  </main>
+</body>
+</html>

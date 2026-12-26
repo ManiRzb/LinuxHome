@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache HTTP Server · Lab downloads</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f9f4ed; color: #281e2d; font: 1rem/1.6 "Source Sans 3", system-ui, sans-serif; }
+    header, main { width: min(91%, 66rem); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; }
+    header a { color: #793b28; font-weight: 700; }
+    .hero { border-radius: 1.25rem; padding: clamp(1.7rem, 5vw, 3.5rem); background: #291d2e; color: #fff3e8; }
+    .hostname { color: #ffbf9b; font-family: "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+    h1 { font: 600 clamp(2.5rem, 7vw, 4.5rem)/1.04 "Instrument Serif", Georgia, serif; margin: .4em 0; }
+    figure { margin: 1.4rem 0 2rem; background: #fffaf5; border: 1px solid #e6d9cd; border-radius: .8rem; padding: clamp(.85rem, 3vw, 1.5rem); }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: .75rem; }
+    .button { display: inline-block; margin-top: .85rem; background: #7d3b29; color: white; padding: .65rem 1rem; border-radius: .5rem; font-weight: 700; }
+    a:focus-visible { outline: 3px solid #bc643c; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Apache HTTP Server</strong>
+    <a href="http://www.example.local/">Back to the web lab</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hostname">dl.example.local</div>
+      <h1>Lab downloads</h1>
+      <p>Follow a request from the browser to the file Apache serves.</p>
+    </section>
+    <figure>
+      <img src="request-flow.svg" width="1000" height="460" alt="The DNS lookup returns 192.168.56.201. Apache receives the HTTP request and selects the www or dl document root by hostname.">
+      <figcaption>The download is served from the <code>dl-example</code> document root.</figcaption>
+      <a class="button" href="request-flow.svg" download>Download the request flow diagram</a>
+    </figure>
+  </main>
+</body>
+</html>

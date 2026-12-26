@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="458" viewBox="0 0 1000 458" role="img" aria-labelledby="title desc">
+  <title id="title">Two Nginx virtual hosts on one IP address</title>
+  <desc id="desc">The browser looks up either site in DNS. Both names resolve to 192.168.56.200. The browser sends the HTTP request directly to Nginx on port 80. The Host header selects the www or dl document root.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#206b75" d="M0 0L7 3.5 0 7Z"/></marker>
+  </defs>
+  <rect width="1000" height="458" rx="20" fill="#f1f7f5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#102f36" text-anchor="middle" font-size="18">
+    <g fill="#fff" stroke="#b8d5d0" stroke-width="2">
+      <rect x="36" y="26" width="338" height="110" rx="15"/>
+      <rect x="676" y="26" width="288" height="110" rx="15"/>
+    </g>
+    <g stroke="#206b75" stroke-width="2.8" fill="none" marker-end="url(#arrow)">
+      <path d="M375 65H668"/><path d="M675 97H382"/>
+      <path d="M94 137V224"/>
+      <path d="M375 329H438V245H511"/>
+      <path d="M438 329V374H511"/>
+    </g>
+    <g font-weight="bold" font-size="23">
+      <text x="205" y="73">Browser</text>
+      <text x="820" y="73">DNS resolver</text>
+    </g>
+    <text x="205" y="107">Open either hostname</text>
+    <text x="820" y="107">Both names share an IP</text>
+    <text x="525" y="50" font-weight="bold" fill="#185e65">1 · Look up the name</text>
+    <text x="525" y="126" font-family="DejaVu Sans Mono, monospace">192.168.56.200</text>
+    <text x="250" y="177" fill="#185e65" font-weight="bold">2 · HTTP request</text>
+    <text x="250" y="207" font-family="DejaVu Sans Mono, monospace">GET / HTTP/1.1</text>
+    <rect x="36" y="232" width="338" height="195" rx="16" fill="#092f36"/>
+    <text x="205" y="277" font-size="26" font-weight="bold" fill="white">NGINX</text>
+    <text x="205" y="311" font-size="21" font-family="DejaVu Sans Mono, monospace" fill="#89f1c7">192.168.56.200:80</text>
+    <path d="M65 333H345" stroke="#51747c"/>
+    <text x="205" y="369" font-weight="bold" fill="white" font-size="20">3 · Match Host header</text>
+    <text x="205" y="400" fill="#cfeae5">Select a server block</text>
+    <circle cx="438" cy="329" r="6" fill="#206b75"/>
+    <text x="741" y="172" font-weight="bold" fill="#185e65">4 · Serve the matching file</text>
+    <rect x="518" y="192" width="446" height="106" rx="14" fill="#d2f7e8" stroke="#77c9b0" stroke-width="2"/>
+    <rect x="518" y="321" width="446" height="106" rx="14" fill="#ffedc7" stroke="#e1bb70" stroke-width="2"/>
+    <g font-family="DejaVu Sans Mono, monospace">
+      <text x="741" y="235" font-weight="bold" font-size="21" fill="#005c4a">Host: www.example.local</text>
+      <text x="741" y="273">www-example/index.html</text>
+      <text x="741" y="364" font-weight="bold" font-size="21" fill="#7b4a09">Host: dl.example.local</text>
+      <text x="741" y="402">dl-example/index.html</text>
+    </g>
+  </g>
+</svg>

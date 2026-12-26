@@ -1,0 +1,15 @@
+$TTL 3H
+@   IN SOA ns1.example.local. admin.example.local. (
+        2      ; serial
+        1D     ; refresh
+        1H     ; retry
+        1W     ; expire
+        3H )   ; negative cache TTL
+
+@   IN NS  ns1.example.local.
+@   IN NS  ns2.example.local.
+60  IN PTR ns1.example.local.
+70  IN PTR ns2.example.local.
+80  IN PTR forwarder.example.local.
+90  IN PTR ftp.example.local.
+200 IN PTR hello.example.local.

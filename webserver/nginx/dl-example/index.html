@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Lab downloads</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8f6;color:#122e33;font:16px/1.55 Arial,sans-serif}
+header,main,footer{width:min(1120px,91%);margin:auto}
+header,nav,.brand,footer,.file,.intro{display:flex;align-items:center}
+header,footer,.intro{justify-content:space-between}
+header{height:88px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #e08b26;outline-offset:4px}
+.brand{font-size:26px;font-weight:800;letter-spacing:-1px;gap:10px}
+nav{gap:26px;font-size:15px;font-weight:bold}
+nav a:hover,nav [aria-current]{color:#00765c;text-decoration:underline;text-underline-offset:7px}
+.intro{background:#092f36;color:white;border-radius:26px;padding:42px clamp(28px,5vw,68px);gap:20px}
+.tag,footer,code,small{font:14px/1.5 'Courier New',monospace}
+.tag{color:#ffda90;letter-spacing:1.6px;font-weight:bold;font-size:13px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(44px,5vw,70px);letter-spacing:-.055em;line-height:1.05;margin:17px 0}
+.intro p{color:#d1e5e5;font-size:18px;max-width:510px}
+.art{width:28%;min-width:215px}
+.files{background:white;border:1px solid #dce5e2;border-radius:20px;margin-top:28px}
+.file{gap:22px;padding:24px 32px}
+h2{font-size:21px;letter-spacing:-.5px}
+.file p{color:#485f62;margin:3px 0 6px}
+small{color:#456567;overflow-wrap:anywhere}
+.type{padding:18px 12px;color:#774907;background:#ffedc7;border-radius:12px;font:bold 16px monospace}
+.file a{margin-left:auto;background:#103e43;color:white;border-radius:10px;font-weight:bold;padding:11px 18px;white-space:nowrap}
+.file a:hover{background:#006c5b}
+.file a span{color:#89f1c7;margin-left:10px;font-size:18px}
+aside{margin:28px 0;color:#3e595c}
+code{color:#03624f;overflow-wrap:anywhere}
+footer{border-top:1px solid #d9e3df;color:#466368;padding:22px 0;flex-wrap:wrap;gap:8px}
+@media(max-width:720px){.intro{padding:30px 24px}.intro p{font-size:16px}.art{display:none}nav{gap:15px;font-size:14px}header{height:72px}h1{font-size:39px}.file{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:20px;align-items:start}.file a{grid-column:2;justify-self:start;margin:0;font-size:14px;padding:7px 14px}.type{font-size:13px;padding:12px 8px}h2{font-size:19px}.file p{font-size:15px}.tag{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="http://www.example.local/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#09383b"/><path d="M7 12l9-5 9 5-9 5zM7 19l9 5 9-5" fill="none" stroke="#89f1c7" stroke-width="2.6" stroke-linejoin="round"/></svg>Relay</a>
+  <nav aria-label="Main"><a href="http://www.example.local/">Web lab ↗</a><a aria-current="page" href="./">Downloads</a></nav>
+</header>
+<main>
+<section class="intro">
+  <div>
+    <div class="tag">NGINX / DL.EXAMPLE.LOCAL</div>
+    <h1>Lab downloads</h1>
+    <p>Download the diagram to see how Nginx serves both websites from a single IP address.</p>
+  </div>
+  <svg class="art" viewBox="0 0 275 196" aria-hidden="true">
+    <g stroke-width="2.5" stroke-linejoin="round">
+      <path d="M38 158L22 40Q22 30 33 30H90L112 52H216Q226 52 228 62L240 158Z" stroke="#ffe2a0" fill="#e1a34b"/>
+      <g transform="rotate(-8 140 95)">
+        <rect x="76" y="13" width="116" height="131" rx="10" stroke="#92efd4" fill="#eafff6"/>
+        <path d="M96 35h53m-53 14h72m-72 14h61" stroke="#187a71" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <path d="M39 159L57 85Q60 76 72 76H247Q257 76 254 87L233 161Q231 170 219 170H49Q37 170 39 159Z" stroke="#ffe8b6" fill="#ffd586"/>
+      <path d="M148 99l-9 40m-15-20 15 20 24-20" stroke="#123b3f" fill="none" stroke-width="8" stroke-linecap="round"/>
+      <path d="M233 11v28m-14-14h28M17 105v18m-9-9h18" stroke="#89f1c7" stroke-linecap="round"/>
+    </g>
+  </svg>
+</section>
+<section class="files" aria-label="Downloadable files">
+  <article class="file">
+    <span class="type">SVG</span>
+    <div><h2>Request flow diagram</h2><p>Follow a browser request from DNS to the correct index file.</p><small>request-flow.svg</small></div>
+    <a download href="request-flow.svg" aria-label="Download request flow diagram">Download <span aria-hidden="true">↓</span></a>
+  </article>
+</section>
+<aside><strong>Try it yourself.</strong> Run <code>curl -I http://dl.example.local/request-flow.svg</code> to inspect the response headers without downloading the file.</aside>
+</main>
+<footer><span>dl.example.local</span><span>Document root · dl-example/</span></footer>
+</body>
+</html>
