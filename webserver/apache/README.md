@@ -1,4 +1,9 @@
-# Apache httpd · Two virtual hosts on one IP
+# Apache httpd · Virtual hosts and HTTP Basic authentication
+
+[Scenario 1 · Serve two sites](#scenario-1--serve-two-sites) ·
+[Scenario 2 · Protect one page](#scenario-2--protect-one-page)
+
+## Scenario 1 · Serve two sites
 
 Apache HTTP Server, packaged as `httpd` on RHEL, serves static files and
 can proxy requests to applications. This lab uses name-based virtual
@@ -41,10 +46,12 @@ commands from `webserver/apache/`. Check the listener first.
 ```bash
 ip -br address
 sudo ss -ltnp 'sport = :80'
-sudo dnf install -y httpd
+sudo dnf install -y httpd httpd-tools
 ```
 
-Install the static files and virtual host configuration. The packaged
+Install the public pages and virtual host configuration. The `www` configuration
+already includes the authentication rules. Create the password file before
+installing `service.html` in scenario 2. The packaged
 `httpd.conf` includes `conf.d/*.conf`. Restore the SELinux labels on the
 files after installation.
 
@@ -104,12 +111,154 @@ Check the access logs on the server to confirm which virtual host handled each r
 sudo tail -n 5 /var/log/httpd/access_{www,dl}_example.log
 ```
 
+## Scenario 2 · Protect one page
+
+The public home page links to `/service.html`. Apache asks for credentials
+only when a client requests that file on `www.example.local`. The download
+site stays public.
+
+**Use disposable lab passwords on HTTP.** Basic authentication sends the
+username and password in Base64, which provides no encryption. Use HTTPS
+before sending real credentials.
+
+### How the browser signs in
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant A as Apache httpd
+    participant F as /etc/httpd/db-user
+    B->>A: GET /service.html
+    A-->>B: 401 Unauthorized + WWW-Authenticate Basic
+    Note over B: Prompt for credentials in Restricted Area
+    B->>A: GET /service.html + Authorization Basic
+    A->>F: Look up username
+    F-->>A: Stored password hash for the user
+    Note over A: Verify the password against the stored hash
+    alt Valid credentials
+        A-->>B: 200 OK + service.html
+    else Invalid credentials
+        A-->>B: 401 Unauthorized + new challenge
+    end
+```
+
+The first `401` is the normal login challenge. The browser retries with an
+`Authorization` header and can reuse those credentials for later requests.
+Apache checks each protected request. The browser supplies the prompt.
+
+### Read the authentication rules
+
+This block is inside the `www.example.local` virtual host in
+[www-example.conf](www-example.conf).
+
+```apache
+    <Files "service.html">
+        AuthType Basic
+        AuthName "Restricted Area"
+        AuthUserFile "/etc/httpd/db-user"
+        Require valid-user
+    </Files>
+```
+
+| Directive | Role |
+|---|---|
+| `<Files "service.html">` | Applies the enclosed rules to files named `service.html` in this virtual host. |
+| `AuthType Basic` | Selects HTTP Basic authentication through `mod_auth_basic`. |
+| `AuthName "Restricted Area"` | Names the authentication realm in the challenge. |
+| `AuthUserFile` | Points `mod_authn_file` to the password hashes outside the web root. |
+| `Require valid-user` | Allows any authenticated account in the file. Both `admin` and `mani` have equal access. |
+
+### Why use Files instead of Directory?
+
+Apache maps the URL `/service.html` to the file
+`/var/www/html/www-example/service.html` using `DocumentRoot`.
+The directory is `/var/www/html/www-example` and the filename is `service.html`.
+
+- **`<Directory "/var/www/html/www-example">`** selects a filesystem directory
+  and its subdirectories. Putting the login rules there would also protect
+  the home page and every other file in that tree.
+- **`<Files "service.html">`** selects by filename. This lets visitors open
+  the home page and follow its link to the protected page. The same rule
+  also matches a file named `service.html` in a subdirectory.
+
+What happens with `<Directory "/var/www/html/www-example/service.html">`?
+In a local Apache 2.4.72 test, that exact path triggered a login prompt for
+`/service.html` and left `/docs/service.html` public. Apache documents
+`<Directory>` for directory paths. Use `<Files>` to express a filename
+match directly and check whether the same name occurs in subdirectories.
+
+These results came from requests without credentials on `www.example.local`.
+The test added two example files under `docs/`.
+
+| Request | `<Files "service.html">` | `<Directory>` with site root | `<Directory>` with full file path |
+|---|---|---|---|
+| `/` → `index.html` | 200 | 401 | 200 |
+| `/service.html` | 401 | 401 | 401 |
+| `/docs/guide.html` | 200 | 401 | 200 |
+| `/docs/service.html` | 401 | 401 | 200 |
+
+For a whole private folder, use a directory block such as
+`<Directory "/var/www/html/www-example/private">` and put the four
+authentication directives inside it. That protects everything under
+`/private/` while leaving the home page public.
+
+[Apache configuration sections](https://httpd.apache.org/docs/2.4/sections.html)
+
+### Create the accounts and publish the page
+
+Run on the server from `webserver/apache/`. The `httpd-tools` package provides
+`htpasswd`. Each command prompts twice for a password. Use `-c` **only when
+creating the file**. It overwrites an existing file and removes its accounts.
+If the file already exists, omit `-c` for `admin` too.
+
+```bash
+sudo htpasswd -c /etc/httpd/db-user admin
+sudo htpasswd /etc/httpd/db-user mani
+sudo chown root:apache /etc/httpd/db-user
+sudo chmod 0640 /etc/httpd/db-user
+sudo restorecon -v /etc/httpd/db-user
+sudo -u apache test -r /etc/httpd/db-user
+```
+
+After the read check succeeds, install the page. If you already deployed
+the public sites, reinstall the updated `www` configuration and home page.
+
+```bash
+sudo install -m 0644 www-example.conf /etc/httpd/conf.d/
+sudo install -m 0644 www-example/index.html www-example/service.html /var/www/html/www-example/
+sudo restorecon -v /etc/httpd/conf.d/www-example.conf /var/www/html/www-example/{index,service}.html
+sudo httpd -t && sudo systemctl reload httpd
+```
+
+### Test the challenge and both accounts
+
+From a client, check the response headers without credentials. Expect
+`401 Unauthorized` and `WWW-Authenticate: Basic realm="Restricted Area"`.
+
+```bash
+curl -i --resolve www.example.local:80:192.168.56.201 http://www.example.local/service.html
+```
+
+Run each command separately. Curl prompts for the password. Expect
+`200 OK` and the Restricted Area page for each account. Repeat with an
+incorrect password to confirm `401`.
+
+```bash
+curl -i --resolve www.example.local:80:192.168.56.201 -u admin http://www.example.local/service.html
+curl -i --resolve www.example.local:80:192.168.56.201 -u mani http://www.example.local/service.html
+```
+
+With the hosts entry from scenario 1, open the [service page](http://www.example.local/service.html).
+To test the prompt again, use a fresh private browser session.
+
 ## Troubleshooting
 
 | Symptom | Check |
 |---|---|
 | Service fails to start | Run `sudo httpd -t`, check port 80 with `sudo ss -ltnp 'sport = :80'`, and read `sudo journalctl -u httpd -n 40`. |
 | Both names show the same page | Check `sudo httpd -S` for duplicate names or a missing include. Run the `curl --resolve` tests to verify hostname matching. |
+| Login keeps returning 401 | Verify the account with `sudo htpasswd -v /etc/httpd/db-user admin` and check the error log. |
+| Login returns 500 | Check `sudo tail -n 20 /var/log/httpd/error_www_example.log` for password file access errors. Check ownership and SELinux labels with `ls -lZ /etc/httpd/db-user`. |
 | A file returns 403 or 404 | Check its path, directory access and SELinux labels with `ls -lZ`. Read the selected virtual host's error log. |
 | Local requests work and LAN clients time out | Verify routing and the firewall rule on the receiving interface. |
 
